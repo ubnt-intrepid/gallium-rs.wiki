@@ -9,21 +9,24 @@
 * `db`
   - PosrgreSQL
   - 今は公開鍵情報のみ
+* `dev`
+  - 開発用コンテナ
 
 ## 手順
 Setup
 ```console
-$ cp .env.sample .env
-$ docker-compose up -d
-$ ./scripts/diesel.sh setup
+$ docker-compose up -d      # コンテナ起動
+$ ./scripts/diesel.sh setup # DB初期化
 ```
 
 Build
 ```console
 $ ./scripts/build.sh
-$ docker-compose restart gallium
 ```
 
-## TODO
-- [x] dotenv 経由で設定を読み込む
-- [x] 開発（ビルド、各種ツールの実行）用コンテナ？
+Update migration schema
+```console
+$ diesel migration generate ...
+$ edit migrations/...
+$ ./scripts/mkschema.sh  # regenerate src/schema.rs
+```
