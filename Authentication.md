@@ -10,7 +10,8 @@
 ## アクセストークンの生成
 
 ```
-POST /auth
+POST /api/v1/auth HTTP/1.1
+Host: localhost:3000
 Content-Type: application/json
 {
   "username": "user1",
@@ -19,7 +20,7 @@ Content-Type: application/json
 ```
 
 ```
-201 Created
+HTTP/1.1 201 Created
 Content-Type: application/json
 {
   "access_token": "xxxxxxxxxxxx"
@@ -28,7 +29,8 @@ Content-Type: application/json
 
 ## Access protected resources with access token
 ```
-POST /projects
+POST /api/v1/projects HTTP/1.1
+Host: localhost:3000
 Authorization: Bearer xxxxxxxxxxxxxx
 Content-Type: application/json
 {
@@ -39,7 +41,7 @@ Content-Type: application/json
 ```
 
 ```
-HTTP 201 Created
+HTTP/1.1 201 Created
 Content-Type: application/json
 {
   "id": 4,
