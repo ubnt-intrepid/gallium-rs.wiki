@@ -36,14 +36,9 @@ Private Claim (access token):
 | `user_id` | integer | User ID | `1` |
 | `scope` | string[] | Scope of the token (optional) | `[ "read", "write" ]` |
 
-Private Claim (refresh token):
-
-| Attribute | Type | Description | Value |
-|:---------:|:----:|:-----------:|:-----:|
-| `user_id` | integer | User ID | `1` |
-
 
 # Authentication Flow
+TODO: OAuth 2.0 の標準に寄せる
 
 ## アクセストークンの生成
 
@@ -53,17 +48,18 @@ Host: localhost:3000
 Content-Type: application/json
 
 {
+  "grant_type": "password",
   "username": "user1",
   "password": "pass1"
 }
-```
 
-```http
+
 HTTP/1.1 201 Created
 Content-Type: application/json
 
 {
-  "access_token": "xxxxxxxxxxxx"
+  "access_token": "xxxxxxxxxxxx",
+  "refresh_token": "yyyyyyyyyyyyy"
 }
 ```
 
