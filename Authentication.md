@@ -2,10 +2,45 @@
 * 認証はアクセストークンを用いる
   - トークンの生成にはJWTを使用し、JWT本体はDBに保存しない
     + ブラックリストにjtiを保存することなどはありうる
-* トークン生成用のエンドポイントにユーザ名とパスワードを投げるとトークンを返す
-  - OAuthに従うのが望ましいが面倒なので当面は無視
+  - トークン生成用のエンドポイントにユーザ名とパスワードを投げるとトークンを返す
+    + OAuthに従うのが望ましいが面倒なので当面は無視
+  - トークンのブラックリスト・ホワイトリストについては当面は無視
+    - トークン漏洩の対策として生存期間を短くする→リフレッシュトークンも必要？
 * Git側の認証について
-  - Basic認証
+  - とりあえず現状はBasic認証を使用する
+  - PasswordとしてPersonal Access Tokenを用いる（GitHub方式）のはどうか？
+
+# Claims Format
+* [JWT Claims](https://tools.ietf.org/html/rfc7519#section-4) に準拠
+* Private Claim は `serde_json::Value` で保存
+  - JWTの部分だけミドルウェア化しやすい
+
+Registered Claim:
+
+| Attribute | Type | Description | Value |
+|:---------:|:----:|:-----------:|:-----:|
+| `jti` | string | tokenの一意性を担保するID値 | `uuid()` |
+| `iss` | string | tokenの発行者 | `"http://localhost:3000/"` |
+| `aud` | string[] | tokenの利用者 | `["http://localhost:3000/"]` |
+| `iat` | integer | tokenの発行日時 | `now()` |
+| `nbf` | integer | tokenの使用開始日時 | `now()` |
+| `exp` | integer | tokenの失効日時 | `now() + lifetime_of_token` |
+| `sub` | string | tokenの用途 | `"access_token"` |
+| `priv` | object | User defined claims (see below) | `{ ... }` |
+
+Private Claim (access token):
+
+| Attribute | Type | Description | Value |
+|:---------:|:----:|:-----------:|:-----:|
+| `user_id` | integer | User ID | `1` |
+| `scope` | string[] | Scope of the token (optional) | `[ "read", "write" ]` |
+
+Private Claim (refresh token):
+
+| Attribute | Type | Description | Value |
+|:---------:|:----:|:-----------:|:-----:|
+| `user_id` | integer | User ID | `1` |
+
 
 # Authentication Flow
 
