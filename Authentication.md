@@ -1,17 +1,18 @@
 # memo
-* 認証はアクセストークンを用いる
-  - トークンの生成にはJWTを使用し、JWT本体はDBに保存しない
-    + ブラックリストにjtiを保存することなどはありうる
+* API側の認証はアクセストークンを使用
+  - トークンの生成にはJWTを使用
+    + JWT本体はDBに保存しない（ブラックリストにjtiを保存することなどはありうる）
   - トークン生成用のエンドポイントにユーザ名とパスワードを投げるとトークンを返す
     + OAuthに従うのが望ましいが面倒なので当面は無視
   - トークンのブラックリスト・ホワイトリストについては当面は無視
     - トークン漏洩の対策として生存期間を短くする→リフレッシュトークンも必要？
 * Git側の認証について
-  - とりあえず現状はBasic認証を使用する
-  - PasswordとしてPersonal Access Tokenを用いる（GitHub方式）のはどうか？
+  - とりあえず現状はBasic認証を使用
+    + credential helper を使ってるとはいえ，パスワードを毎回サーバに送信するのは望ましくない？
+    + Personal Access Tokenを使用可能にする（GitHub方式）のはどうか？
 
 # Claims Format
-* [JWT Claims](https://tools.ietf.org/html/rfc7519#section-4) に準拠
+* [RFC 7519](https://tools.ietf.org/html/rfc7519#section-4) に準拠
 * Private Claim は `serde_json::Value` で保存
   - JWTの部分だけミドルウェア化しやすい
 
