@@ -1,13 +1,4 @@
-# Authentication
-`gallium` uses JSON Web Token (JWT) based authentication to protect resources.
-`Authorization` header is required for each request, to access protected resources.
-For example, 
-
-```http
-POST /api/v1/projects
-```
-
-## Create access token
+# Create access token
 ```http
 POST /api/v1/auth
 ```
