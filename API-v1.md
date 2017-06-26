@@ -1,3 +1,26 @@
+# Authentication
+WIP
+
+# Users API
+Note:
+* Removing has not supported yet.
+
+## List users
+```
+GET /users
+```
+
+## Get a single user
+```
+GET /users/:id
+```
+
+## Create a new user
+```
+POST /users
+```
+
+
 # SSH Keys API
 SSH Keys API (`/keys`) provides endpoints to access SSH keys.
 
@@ -62,22 +85,63 @@ Parameters:
 | `id` | integer | The ID of SSH key |
 
 
-# Users API
-```
-GET /users
-GET /users/:id
-POST /users
-```
 
 # Projects API
+
+## List projects
 ```
 GET /projects
+```
+
+## Get a single project
+```
 GET /projects/:id
+```
+
+## Create a new project
+```
 POST /projects
+```
+
+## Remove a project
+```
 DELETE /projects/:id
 ```
 
+
 # Repositories API
+Note: recursive tree has not supported yet.
+
+## Response Types
+* `TreeEntry`
+  ```json
+  {
+    "id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "name": "README.md",
+    "type": "blob",
+    "filemode": "100644"
+  }
+  ```
+
+* `Blob`
+  ```json
+  {
+    "size": 38,
+    "encoding": "base64",
+    "content": "YXBwOgogIGltYWdlOiBnaXRsYWIvZ2l0bGFiLWNlOmxhdGVzdAo=",
+    "sha": "e5a5d8dd53ddba7f3ccc105938e16406b4f4a50e"
+  }
+  ```
+
+## List repository tree
+Get a list of repository files and directories in the repository.
+
 ```
-GET /projects/:id/repository
+GET /projects/:id/repository/tree
+```
+
+## Get a blob from repository
+
+```
+GET /projects/:id/repository/blobs/:sha1
 ```
