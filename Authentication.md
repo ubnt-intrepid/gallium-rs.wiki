@@ -1,3 +1,36 @@
+# Authentication
+`gallium` uses JSON Web Token (JWT) based authentication to protect resources.
+`Authorization` header is required for each request, to access protected resources.
+For example, 
+
+```http
+POST /api/v1/projects
+```
+
+## Create access token
+```http
+POST /api/v1/auth
+```
+
+* Parameters
+
+```json
+{
+  "grant_type": "password",
+  "username": "user1",
+  "password": "pass1"
+}
+```
+
+* Response
+
+```json
+{
+  "access_token": "xxxxxxxxxxxx",
+  "refresh_token": "yyyyyyyyyyyyy"
+}
+```
+
 # memo
 * API側の認証はアクセストークンを使用
   - トークンの生成にはJWTを使用
@@ -11,7 +44,7 @@
     + credential helper を使ってるとはいえ，パスワードを毎回サーバに送信するのは望ましくない？
     + Personal Access Tokenを使用可能にする（GitHub方式）のはどうか？
 
-# Claims Format
+## Claims Format
 * [RFC 7519](https://tools.ietf.org/html/rfc7519#section-4) に準拠
 * Private Claim は `serde_json::Value` で保存
   - JWTの部分だけミドルウェア化しやすい
@@ -35,62 +68,3 @@ Private Claim (access token):
 |:---------:|:----:|:-----------:|:-----:|
 | `user_id` | integer | User ID | `1` |
 | `scope` | string[] | Scope of the token (optional) | `[ "read", "write" ]` |
-
-
-# Authentication Flow
-TODO: OAuth 2.0 の標準に寄せる
-
-## アクセストークンの生成
-
-```http
-POST /api/v1/auth HTTP/1.1
-Host: localhost:3000
-Content-Type: application/json
-
-{
-  "grant_type": "password",
-  "username": "user1",
-  "password": "pass1"
-}
-
-
-HTTP/1.1 201 Created
-Content-Type: application/json
-
-{
-  "access_token": "xxxxxxxxxxxx",
-  "refresh_token": "yyyyyyyyyyyyy"
-}
-```
-
-## Access protected resources with access token
-```http
-POST /api/v1/projects HTTP/1.1
-Host: localhost:3000
-Authorization: Bearer xxxxxxxxxxxxxx
-Content-Type: application/json
-
-{
-  "name": "awesome-project",
-  "description": "Awesome projects",
-  "scope": "private"
-}
-```
-
-```http
-HTTP/1.1 201 Created
-Content-Type: application/json
-
-{
-  "id": 4,
-  "name": "awesome-project",
-  "description": "Awesome projects",
-  "scope": "private",
-  "user": {
-    "id": 2,
-    "name": "user2"
-  },
-  "http_repo_url": "http://localhost:3000/user2/awesome-project.git",
-  "ssh_repo_url": "ssh://git@localhost:10022/user2/awesome-project.git"
-}
-```
