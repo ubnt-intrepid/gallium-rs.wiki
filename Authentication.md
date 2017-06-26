@@ -1,26 +1,27 @@
 # Create access token
+* OAuth2.0 の Resource Owner Password Credentials Grant に準拠
+  - [RFC 6749](https://tools.ietf.org/html/rfc6749)
+  - scope は無視
+  - refresh token は無視
 ```http
 POST /api/v1/auth
 ```
 
-* Parameters
+* Parameters (urlencoded)
 
-```json
-{
-  "grant_type": "password",
-  "username": "user1",
-  "password": "pass1"
-}
-```
+| Attribute | Type | Description |
+|:---------:|:-----:|:-----------:|
+| `grant_type` | `"password"` | Grant type |
+| `username` | string | User identifier of credential |
+| `password` | string | Password of credential |
 
-* Response
+* Response (JSON)
 
-```json
-{
-  "access_token": "xxxxxxxxxxxx",
-  "refresh_token": "yyyyyyyyyyyyy"
-}
-```
+| Attribute | Type | Description |
+|:---------:|:----:|:-----------:|
+| `access_token` | string | Generated access token |
+| `token_type` | `"bearer"` | Token type |
+| `expires_in` | integer | The lifetime of access token (in seconds) |
 
 # memo
 * API側の認証はアクセストークンを使用
