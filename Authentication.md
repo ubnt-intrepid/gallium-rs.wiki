@@ -1,1 +1,0 @@
-* OAuth2.0 ([RFC 6749](https://tools.ietf.org/html/rfc6749)) に準拠
