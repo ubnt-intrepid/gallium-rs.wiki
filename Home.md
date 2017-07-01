@@ -9,3 +9,11 @@ The goal of this project is to provide the simple way of setting up a self-hoste
 
 ## Difference to similar projects
 `gallium` is not aimed to replace other Git hosting softwares.
+
+## Setup
+
+```console
+$ docker-compose up -d
+$ ./scripts/diesel.sh setup
+$ ./scripts/build.sh
+```
